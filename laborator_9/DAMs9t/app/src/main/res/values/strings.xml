@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">DAMs9</string>
+    <string name="afiseaza_vreme">Afiseaza Vreme</string>
+
+    <string name="name">Name</string>
+
+    <string name="introduceti_orasul2">Introduceti orasul</string>
+    <string name="introduceti_orasuul">Introduceti orasuul</string>
+    <string name="namele">Name</string>
+    <string name="introdu_orasul">Introdu orasul</string>
+</resources>
