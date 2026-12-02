@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">DAMS10</string>
+    <string name="profit">Profit</string>
+    <string name="nrobiecte">NrObiecte</string>
+    <string name="locatie">Locatie</string>
+    <string name="id">ID</string>
+    <string name="administrator">Administrator</string>
+    <string name="denumire">Denumire</string>
+</resources>
