@@ -7,6 +7,7 @@ import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -61,6 +62,30 @@ public class MainActivity extends AppCompatActivity {
             locatie.setText(amanetSelectat.getLocatie());
             nro.setText(String.valueOf(amanetSelectat.getNr_obiecte()));
             profit.setText(String.valueOf(amanetSelectat.getProfit_luna_anterioara()));
+
+            //bonus
+            EditText editLocatie = new EditText(this);
+            editLocatie.setText(amanetSelectat.getLocatie());
+
+            new AlertDialog.Builder(this)
+                    .setTitle("Modificare locatie")
+                    .setView(editLocatie)
+                    .setPositiveButton("Salvare", (dialog, which) -> {
+
+                        amanetSelectat.setLocatie(
+                                editLocatie.getText().toString());
+
+                        database.amanetDAO().update(amanetSelectat);
+
+                        locatie.setText(editLocatie.getText().toString());
+
+                        selectMethod(null);
+
+                        Toast.makeText(this, "Modificare cu succes!",
+                                Toast.LENGTH_SHORT).show();
+                    })
+                    .setNegativeButton("Anulare", null)
+                    .show();
         });
 
         selectMethod(null);

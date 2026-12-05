@@ -60,8 +60,8 @@
 
     <Button
         android:id="@+id/btnStergere"
-        android:layout_width="124dp"
-        android:layout_height="45dp"
+        android:layout_width="133dp"
+        android:layout_height="57dp"
         android:onClick="deleteMethod"
         android:text="@string/stergere"
         app:layout_constraintBottom_toBottomOf="parent"
