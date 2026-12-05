@@ -6,4 +6,8 @@
     <string name="id">ID</string>
     <string name="administrator">Administrator</string>
     <string name="denumire">Denumire</string>
+    <string name="stergere">Stergere</string>
+    <string name="cauta_dupa_id">Cauta dupa id</string>
+    <string name="modificare">Modificare</string>
+    <string name="numarare">Numarare</string>
 </resources>

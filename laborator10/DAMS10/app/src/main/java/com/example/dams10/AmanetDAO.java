@@ -20,4 +20,10 @@ public interface AmanetDAO {
 
     @Update
     void update(Amanet2 amanet);
+
+    @Query("SELECT * FROM Amanet WHERE id = :id")
+    Amanet2 getById(int id);
+
+    @Query("SELECT COUNT(*) FROM Amanet")
+    int count();
 }
