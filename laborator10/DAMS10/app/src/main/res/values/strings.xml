@@ -10,4 +10,9 @@
     <string name="cauta_dupa_id">Cauta dupa id</string>
     <string name="modificare">Modificare</string>
     <string name="numarare">Numarare</string>
+    <string name="vezi_preferinte">Vezi preferinte</string>
+    <string name="setari">Setari</string>
+    <string name="dimensiune">dimensiune</string>
+    <string name="salvare">Salvare</string>
+    <string name="culoare">Culoare</string>
 </resources>

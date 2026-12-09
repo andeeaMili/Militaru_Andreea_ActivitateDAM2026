@@ -1,5 +1,7 @@
 package com.example.dams10;
 
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -15,7 +17,12 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.room.Room;
 
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -87,7 +94,18 @@ public class MainActivity extends AppCompatActivity {
                     .setNegativeButton("Anulare", null)
                     .show();
         });
+        //ex4 LAB11
+        listView.setOnItemLongClickListener((parent, view, position, itemId) -> {
 
+            Amanet2 amanet = (Amanet2) parent.getItemAtPosition(position);
+
+            salveazaPreferinte(amanet);
+
+            Toast.makeText(this, "Adaugat la favorite!",
+                    Toast.LENGTH_SHORT).show();
+
+            return true;
+        });
         selectMethod(null);
     }
 
@@ -103,14 +121,12 @@ public class MainActivity extends AppCompatActivity {
 
             Amanet2 amanet = new Amanet2(
                     idF, administratorF, denumireF, locatieF, nrF, profitF);
-
+                //LAB11
             database.amanetDAO().insertAmanet(amanet);
+            salveazaInFisier(amanet);
 
             Toast.makeText(this, "Inserare cu succes!",
                     Toast.LENGTH_SHORT).show();
-
-            selectMethod(view);
-
         } catch (Exception e) {
             Toast.makeText(this, "Date invalide sau ID existent!",
                     Toast.LENGTH_SHORT).show();
@@ -222,5 +238,45 @@ public class MainActivity extends AppCompatActivity {
 
         Toast.makeText(this, "Numar amaneturi: " + nr,
                 Toast.LENGTH_SHORT).show();
+    }
+
+    //cerinta 2 LAB11
+    public void salveazaInFisier(Amanet2 amanet) {
+        try {
+            FileOutputStream fos;
+            fos = openFileOutput("fisier", MODE_APPEND);
+            fos.write((amanet.toString() + "\n").getBytes());
+            fos.close();
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    //cerinta 4 LAB11
+    public void salveazaPreferinte(Amanet2 amanet) {
+        SharedPreferences sp;
+        sp = getSharedPreferences("sharedPref", MODE_PRIVATE);
+        //ex 5
+        Set<String> favorite = new HashSet<>(
+                sp.getStringSet("favorite", new HashSet<>()));
+            //facem colectie ca sa salvam mai multe
+        favorite.add(amanet.toString());
+       //5
+        //putem sa modificam preferintele cu edit pentru a le salva
+        SharedPreferences.Editor editor = sp.edit();
+        editor.putStringSet("favorite", favorite);
+        editor.commit();
+    }
+    //cerinta 5.2 LAB11
+    public void veziPreferinte(View view) {
+        Intent it = new Intent(this, ActivitateFavorite.class);
+        startActivity(it);
+    }
+
+    //cerinta 6 LAB11
+    public void deschideSetari(View view) {
+        Intent it = new Intent(this, ActivitateSetari.class);
+        startActivity(it);
     }
 }
